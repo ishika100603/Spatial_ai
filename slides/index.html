@@ -1,0 +1,485 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mannahatta: slide deck</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Public+Sans:wght@400;600;700&display=swap">
+<style>body{margin:0} section{width:1920px;height:1080px;position:relative;overflow:hidden;} .rise{animation:none} table.t td, table.t th {text-align:left; padding:.35em .6em; border-bottom:1px solid #ccb} 
+:root { --ink: #2A1D15; --paper: #F5ECD9; --paper2: #EADCC0; --card: #FBF6EA; --red: #A3361F; --soft: #5A4636; --dim: #D8C6A6; }
+section { padding: 128px; box-sizing: border-box; background: var(--paper); color: var(--ink); font-family: 'Public Sans', Arial, sans-serif; display: flex; flex-direction: column; }
+section.alt { background: var(--paper2); }
+section.dark { background: var(--ink); color: var(--paper); }
+section.accent { background: var(--red); color: var(--paper); }
+h1, h2, h3 { font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700; margin: 0; }
+h1 { font-size: 112px; line-height: 1.1; }
+h2 { font-size: 64px; line-height: 1.15; margin-bottom: 48px; }
+h3 { font-size: 40px; line-height: 1.2; margin-bottom: 16px; }
+p { margin: 0; font-size: 32px; line-height: 1.4; }
+.eyebrow { font-size: 24px; letter-spacing: 3px; text-transform: uppercase; font-weight: 700; color: var(--red); margin-bottom: 20px; }
+.dark .eyebrow { color: #E9A27F; }
+.accent .eyebrow { color: var(--paper); }
+.lead { font-size: 40px; line-height: 1.35; color: var(--soft); }
+.dark .lead { color: var(--dim); }
+.small { font-size: 24px; color: var(--soft); }
+.dark .small { color: var(--dim); }
+.cards { display: flex; gap: 32px; }
+.card { flex: 1; background: var(--card); border-radius: 16px; padding: 48px; }
+.alt .card { background: #F8F0DF; }
+.card .txt { font-size: 32px; line-height: 1.4; color: var(--soft); }
+.card .num { font-family: 'Libre Baskerville', Georgia, serif; font-size: 80px; font-weight: 700; color: var(--red); line-height: 1.1; margin-bottom: 16px; }
+.split { display: flex; gap: 64px; align-items: center; flex: 1; }
+.split .col { flex: 1; display: flex; flex-direction: column; gap: 28px; }
+.shot { border-radius: 16px; object-fit: cover; }
+.lines { display: flex; flex-direction: column; gap: 28px; }
+.lines .line { font-size: 40px; line-height: 1.3; font-family: 'Libre Baskerville', Georgia, serif; }
+.big { font-family: 'Libre Baskerville', Georgia, serif; font-size: 220px; font-weight: 700; line-height: 1; }
+.rule { border-top: 4px solid var(--red); padding-top: 20px; }
+table.t { font-size: 30px; width: 100%; color: var(--ink); }
+.steps { display: flex; flex-direction: column; gap: 22px; }
+.step { display: flex; gap: 24px; align-items: center; }
+.step .n { width: 64px; height: 64px; border-radius: 32px; background: var(--red); color: var(--paper); font-size: 30px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none; }
+.step .s { font-size: 32px; line-height: 1.3; }
+.eq { display: flex; gap: 20px; align-items: center; }
+.eq .box { background: var(--card); border-radius: 16px; padding: 40px 48px; display: flex; flex-direction: column; }
+.eq .box.main { background: var(--ink); color: var(--paper); }
+.eq .k { font-size: 32px; color: var(--soft); }
+.eq .main .k { color: var(--dim); }
+.eq .v { font-family: 'Libre Baskerville', Georgia, serif; font-size: 80px; font-weight: 700; }
+.eq .op { font-size: 72px; font-weight: 700; color: var(--red); }
+.rise { animation: rise 600ms ease-out both; animation-delay: calc(var(--i, 0) * 120ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+.body { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-bottom: 48px; }
+.body .lead { font-size: 44px; }
+table.t { font-size: 34px; }
+.chart { display: flex; gap: 16px; align-items: flex-end; height: 520px; }
+.bcol { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 520px; }
+.bar { width: 100%; background: #CDB894; border-radius: 8px 8px 0 0; }
+.bar.on { background: var(--red); }
+.bv { font-size: 26px; font-weight: 700; margin-bottom: 8px; color: var(--ink); }
+.bm { font-size: 26px; margin-top: 10px; color: var(--soft); }
+
+aside{display:none} .rise{animation:none!important;opacity:1!important;transform:none!important}
+html,body{background:#1b120c;margin:0}
+#deck section{position:absolute;left:0;top:0;transform-origin:0 0;display:none}
+#deck section.on{display:flex}
+#bar{position:fixed;bottom:12px;right:16px;color:#d8c6a6;font:14px Arial;display:flex;gap:10px;align-items:center}
+#bar button{background:#3a2614;color:#f5ecd9;border:0;border-radius:6px;padding:6px 12px;font:14px Arial;cursor:pointer}
+#bar a{color:#d8c6a6}
+@media print{ @page{size:1920px 1080px;margin:0} html,body{background:none} #bar{display:none} #deck section{display:flex!important;position:relative;transform:none!important;page-break-after:always} }
+</style></head><body>
+<div id="deck">
+<section id="cover" class="dark" data-transition="fade">
+<img src="img/island.jpg" alt="The game board: Manhattan as hexagon tiles on a wooden table" style="position:absolute; left:1000px; top:0; width:920px; height:1080px; object-fit:cover;">
+<div style="width:800px; flex:1; display:flex; flex-direction:column; justify-content:center;">
+<p class="eyebrow">Spatial AI · Columbia GSAPP · Fall 2026</p>
+<h1 style="white-space:nowrap;">Mannahatta</h1>
+<p class="lead" style="margin-top:32px;">A board game on the real shape of Manhattan</p>
+<p class="small" style="margin-top:48px;">Justin Zhu · Ishika Agrawal</p>
+</div>
+<aside>Mannahatta is the Lenape name for Manhattan. Our game asks: what if you settled the island before the city?</aside>
+</section>
+<section id="idea">
+<p class="eyebrow">The idea</p>
+<h2>Settle Manhattan before the city</h2>
+<div class="split">
+<div class="col lines">
+<p class="line rise" style="--i:0">Land on an empty island.</p>
+<p class="line rise" style="--i:1">Live there for one year.</p>
+<p class="line rise" style="--i:2">Keep your people happy.</p>
+</div>
+<img class="shot" src="img/close.jpg" alt="Close-up of a settlement and a city with red borders, fields and forests" style="width:960px; height:540px;">
+</div>
+<aside>One year is 365 turns. If people stay unhappy, they leave and become rivals.</aside>
+</section>
+<section id="about" class="alt">
+<p class="eyebrow">The project</p>
+<h2>What we explore</h2>
+<div class="body">
+<p class="lead" style="margin-bottom:56px;">A game where AI agents settle the real land of Manhattan.</p>
+<div class="cards">
+<div class="card rise" style="--i:0"><h3>Place</h3><p class="txt">How location and distance shape choices.</p></div>
+<div class="card rise" style="--i:1"><h3>Memory</h3><p class="txt">Agents see part of the map and remember it.</p></div>
+<div class="card rise" style="--i:2"><h3>Planning</h3><p class="txt">A robot thinks ahead through the dice odds.</p></div>
+<div class="card rise" style="--i:3"><h3>Land</h3><p class="txt">Which island makes people thrive? We test it fairly.</p></div>
+</div>
+</div>
+<aside>Our question: how does the shape of a place change how agents live in it? The game is our way to test that.</aside>
+</section>
+
+<section id="howto" class="alt">
+<p class="eyebrow">How to play</p>
+<h2>Four steps, every day</h2>
+<div class="body">
+<div class="cards">
+<div class="card rise" style="--i:0"><p class="num">1</p><h3>Land</h3><p class="txt">Pick a tile on the coast.</p></div>
+<div class="card rise" style="--i:1"><p class="num">2</p><h3>Roll</h3><p class="txt">The dice say which land you may step onto.</p></div>
+<div class="card rise" style="--i:2"><p class="num">3</p><h3>Gather</h3><p class="txt">Collect what your tile gives. Eat every day.</p></div>
+<div class="card rise" style="--i:3"><p class="num">4</p><h3>Build</h3><p class="txt">Settlements claim land. Cities stop robbers.</p></div>
+</div>
+</div>
+<aside>A settlement costs lumber, brick, wool and food. A city costs ore, brick and food.</aside>
+</section>
+<section id="dice">
+<p class="eyebrow">The dice</p>
+<h2>Dice decide where you can go</h2>
+<div class="body">
+<div class="split" style="align-items:flex-start;">
+<table class="t" style="width:1060px;">
+<tr><th style="width:24%">Roll</th><th style="width:34%">Land</th><th>Gives</th></tr>
+<tr><td>8, 9</td><td>Fields</td><td>Grain (food)</td></tr>
+<tr><td>5, 6</td><td>Pasture</td><td>Wool and meat</td></tr>
+<tr><td>3, 4</td><td>Forest</td><td>Lumber</td></tr>
+<tr><td>10, 11</td><td>Hills</td><td>Brick</td></tr>
+<tr><td>2, 12</td><td>Mountains</td><td>Ore (rare)</td></tr>
+<tr><td>7</td><td>Desert</td><td>Nothing, and you must go</td></tr>
+</table>
+<div class="col">
+<p class="lead">Common rolls bring food.</p>
+<p class="lead">Rare rolls bring ore.</p>
+<p class="lead">No such land next door? You stay.</p>
+</div>
+</div>
+</div>
+<aside>In Catan the dice pay everyone. Here the dice decide where you may step.</aside>
+</section>
+<section id="screen" class="alt">
+<p class="eyebrow">The screen</p>
+<h2>What you see</h2>
+<div class="split">
+<img class="shot" src="img/ui.jpg" alt="The game screen: status column on the left, board in the middle, dice at the bottom right" style="width:1100px; height:619px;">
+<div class="col">
+<p class="lead rule">Left: people, food and mood</p>
+<p class="lead rule">Middle: the land you have explored</p>
+<p class="lead rule">Bottom right: the dice</p>
+</div>
+</div>
+<aside>Point at any tile to see its height, distance and travel time.</aside>
+</section>
+<section id="realdata">
+<p class="eyebrow">Real data</p>
+<h2>Built on the real island</h2>
+<div class="body">
+<div class="cards">
+<div class="card rise" style="--i:0"><h3>Ground height</h3><p class="txt">AWS Terrain Tiles, from USGS and NOAA data</p></div>
+<div class="card rise" style="--i:1"><h3>Shoreline</h3><p class="txt">NYC borough boundaries</p></div>
+<div class="card rise" style="--i:2"><h3>Weather</h3><p class="txt">Every day of 2025: rain, snow, temperature (Open-Meteo)</p></div>
+</div>
+<p class="lead" style="margin-top:56px;">Invented: land types, peaks and inland rivers.</p>
+</div>
+<aside>Rain and snow in the game happen on the same days they did in New York in 2025. Heavy rain causes floods.</aside>
+</section>
+<section id="space" class="alt">
+<p class="eyebrow">Space</p>
+<h2>Where you are, and how far</h2>
+<div class="body">
+<div class="cards">
+<div class="card rise" style="--i:0"><h3>Three ways to say where</h3><p class="txt">Tile on the board (q, r)<br>Earth: latitude, longitude, height<br>Home: tiles from your settlement</p></div>
+<div class="card rise" style="--i:1"><h3>Two ways to say how far</h3><p class="txt">Straight: kilometres (1 tile ≈ 0.52 km)<br>Travel: days the dice will take</p></div>
+</div>
+<p class="lead" style="margin-top:56px;">A field next door: about 4 days. A mountain next door: about 18.</p>
+</div>
+<aside>Travel time depends on the dice odds, so a near tile can be far away in days.</aside>
+</section>
+<section id="agents">
+<p class="eyebrow">Agents</p>
+<h2>Three kinds of agents</h2>
+<div class="body">
+<div class="cards">
+<div class="card rise" style="--i:0"><h3>Your people</h3><p class="txt">See 2 to 3 tiles. Remember good sites, rich land and danger.</p></div>
+<div class="card rise" style="--i:1"><h3>Rebels</h3><p class="txt">Split off after 10 unhappy days. Then play on their own.</p></div>
+<div class="card rise" style="--i:2"><h3>Robbers</h3><p class="txt">Steal goods. Remember where people live, and where they stole.</p></div>
+</div>
+</div>
+<aside>Every agent sees only part of the map and keeps its own memory.</aside>
+</section>
+<section id="robot" class="alt">
+<div class="split">
+<img class="shot" src="img/plan.jpg" alt="The robot's plan: tiles coloured from red to green, with its pick labelled" style="width:900px; height:824px;">
+<div class="col">
+<p class="eyebrow" style="margin-bottom:0;">The robot</p>
+<h2 style="margin-bottom:0;">The robot plans ahead</h2>
+<p class="lead">It looks 24 rolls ahead and scores every tile it knows.</p>
+<p class="lead">Green: worth going. Red: not.</p>
+<p class="lead">It explains each move in plain words.</p>
+</div>
+</div>
+<aside>Turn on Show plan to see this colour map during your own game.</aside>
+</section>
+<section id="help">
+<p class="eyebrow">Help</p>
+<h2>Hints and undo</h2>
+<div class="body">
+<div class="cards">
+<div class="card rise" style="--i:0"><p class="num">3</p><h3>Hints</h3><p class="txt">Show the robot’s move for your roll.</p></div>
+<div class="card rise" style="--i:1"><p class="num">3</p><h3>Undos</h3><p class="txt">Take a move back. People grumble: −4 happiness.</p></div>
+</div>
+<p class="lead" style="margin-top:56px;">On autoplay, the robot uses them too. We count when it needs help.</p>
+</div>
+<aside>The robot asks for a hint only when it is in trouble. After each undo it trusts its planner a little more.</aside>
+</section>
+<section id="watch">
+<div class="split">
+<div class="col">
+<p class="eyebrow" style="margin-bottom:0;">Watching the agents</p>
+<h2 style="margin-bottom:0;">How to see what they think</h2>
+<p class="lead rule"><b>Show plan</b>: the robot’s value for every tile</p>
+<p class="lead rule"><b>Show memory</b>: pins for what each agent remembers</p>
+<p class="lead rule"><b>Captions</b>: the robot says why it moves</p>
+<p class="lead rule"><b>End screen</b>: when it needed help</p>
+</div>
+<img class="shot" src="img/memory.jpg" alt="Memory view: coloured pins for good sites, rich land, danger, and places robbers remember" style="width:880px; height:824px;">
+</div>
+<aside>Green pin: good site. Gold: rich land. Red: robbers seen. Purple: a robber remembers people here. Dark: a robber stole here. The line shows where a robber is heading.</aside>
+</section>
+<section id="happy" class="alt">
+<p class="eyebrow">Happiness</p>
+<h2>Keeping people happy</h2>
+<div class="body">
+<div class="eq">
+<div class="box main"><span class="k">Development</span><span class="v">100</span></div>
+<span class="op">=</span>
+<div class="box"><span class="k">Food</span><span class="v">40</span></div>
+<span class="op">+</span>
+<div class="box"><span class="k">Buildings</span><span class="v">30</span></div>
+<span class="op">+</span>
+<div class="box"><span class="k">Land</span><span class="v">30</span></div>
+</div>
+<div class="lines" style="margin-top:64px;">
+<p class="lead">People expect more each month: 35 → 80.</p>
+<p class="lead">Below the line for 10 days: a third rebel.</p>
+</div>
+</div>
+<aside>All three parts are measured against the number of people. More people need more food, buildings and land.</aside>
+</section>
+<section id="revolts" class="alt">
+<p class="eyebrow">Pattern</p>
+<h2>Revolts come in winter</h2>
+<div class="body">
+<div class="chart"><div class="bcol"><p class="bv"></p><div class="bar" style="height:6px;"></div><p class="bm">Apr</p></div><div class="bcol"><p class="bv">0.1</p><div class="bar" style="height:52px;"></div><p class="bm">May</p></div><div class="bcol"><p class="bv">0.1</p><div class="bar" style="height:35px;"></div><p class="bm">Jun</p></div><div class="bcol"><p class="bv"></p><div class="bar" style="height:18px;"></div><p class="bm">Jul</p></div><div class="bcol"><p class="bv"></p><div class="bar" style="height:10px;"></div><p class="bm">Aug</p></div><div class="bcol"><p class="bv"></p><div class="bar" style="height:18px;"></div><p class="bm">Sep</p></div><div class="bcol"><p class="bv"></p><div class="bar" style="height:18px;"></div><p class="bm">Oct</p></div><div class="bcol"><p class="bv">0.1</p><div class="bar" style="height:52px;"></div><p class="bm">Nov</p></div><div class="bcol"><p class="bv">0.5</p><div class="bar on" style="height:158px;"></div><p class="bm">Dec</p></div><div class="bcol"><p class="bv">1.2</p><div class="bar on" style="height:413px;"></div><p class="bm">Jan</p></div><div class="bcol"><p class="bv">1.2</p><div class="bar on" style="height:420px;"></div><p class="bm">Feb</p></div><div class="bcol"><p class="bv">1.1</p><div class="bar on" style="height:385px;"></div><p class="bm">Mar</p></div></div>
+<p class="small" style="margin-top:24px;">Revolts per month, average of 40 robot years. December to March (red): 87% of all revolts.</p>
+</div>
+<aside>People expect more as the year goes on, and in winter fields give half. So the crisis comes at the end. In the classic game it is milder: 75% fall in those months.</aside>
+</section>
+<section id="roam">
+<p class="eyebrow">Pattern</p>
+<h2>Out in summer, home in winter</h2>
+<div class="body">
+<div class="chart"><div class="bcol"><p class="bv">1.6</p><div class="bar" style="height:122px;"></div><p class="bm">Apr</p></div><div class="bcol"><p class="bv">2.2</p><div class="bar" style="height:168px;"></div><p class="bm">May</p></div><div class="bcol"><p class="bv">1.8</p><div class="bar" style="height:137px;"></div><p class="bm">Jun</p></div><div class="bcol"><p class="bv">2.6</p><div class="bar" style="height:199px;"></div><p class="bm">Jul</p></div><div class="bcol"><p class="bv">3.4</p><div class="bar" style="height:260px;"></div><p class="bm">Aug</p></div><div class="bcol"><p class="bv">4.7</p><div class="bar" style="height:359px;"></div><p class="bm">Sep</p></div><div class="bcol"><p class="bv">5.3</p><div class="bar on" style="height:405px;"></div><p class="bm">Oct</p></div><div class="bcol"><p class="bv">5.0</p><div class="bar" style="height:382px;"></div><p class="bm">Nov</p></div><div class="bcol"><p class="bv">4.7</p><div class="bar" style="height:359px;"></div><p class="bm">Dec</p></div><div class="bcol"><p class="bv">4.4</p><div class="bar" style="height:336px;"></div><p class="bm">Jan</p></div><div class="bcol"><p class="bv">4.3</p><div class="bar" style="height:328px;"></div><p class="bm">Feb</p></div><div class="bcol"><p class="bv">3.8</p><div class="bar" style="height:290px;"></div><p class="bm">Mar</p></div></div>
+<p class="small" style="margin-top:24px;">Tiles from the nearest settlement, by month, average of 40 robot years. Farthest in October (red).</p>
+</div>
+<aside>Early on, people stay close to build their first settlement. In summer they explore far. In winter they come back to the farms.</aside>
+</section>
+<section id="patterns" class="alt">
+<p class="eyebrow">Patterns</p>
+<h2>What else we noticed</h2>
+<div class="body">
+<div class="cards">
+<div class="card rise" style="--i:0"><p class="num">3 tiles</p><p class="txt">People settle close: the first town is 3 tiles from the landing, on day 14.</p></div>
+<div class="card rise" style="--i:1"><p class="num">39%</p><p class="txt">of a robber’s days are spent going back to a place it remembers.</p></div>
+<div class="card rise" style="--i:2"><p class="num">All 3</p><p class="txt">The robot saves its hints, then uses all 3 within days when food runs low.</p></div>
+<div class="card rise" style="--i:3"><p class="num">2 / 3</p><p class="txt">of its undos come in the first 100 days. Then it trusts its own plan.</p></div>
+</div>
+</div>
+<aside>Settling and robbers: medians and shares over 40 robot years. Hints and undos: 5 full autoplay years. Hints fell between day 18 and 45 in 4 of 5 years; 16 of 24 undos came before day 100.</aside>
+</section>
+<section id="choose">
+<p class="eyebrow">Choose</p>
+<h2>You pick the better land</h2>
+<div class="split">
+<div class="col">
+<p class="lead">Two versions of the island.</p>
+<p class="lead">One change each.</p>
+<p class="lead">The robot plays both. You keep one.</p>
+</div>
+<img class="shot" src="img/choose.jpg" alt="Choose mode: two versions of the island seen from above, each with its score" style="width:1000px; height:562px;">
+</div>
+<aside>Each round starts from the board you kept, so the land slowly changes the way you want.</aside>
+</section>
+<section id="evolve" class="alt">
+<p class="eyebrow">Evolve</p>
+<h2>The computer picks</h2>
+<div class="split">
+<div class="steps" style="flex:1;">
+<div class="step rise" style="--i:0"><span class="n">1</span><p class="s">Change one thing</p></div>
+<div class="step rise" style="--i:1"><span class="n">2</span><p class="s">Play old and new on the same dice</p></div>
+<div class="step rise" style="--i:2"><span class="n">3</span><p class="s">Keep it if people do better</p></div>
+<div class="step rise" style="--i:3"><span class="n">4</span><p class="s">Test on 16 years it never saw</p></div>
+</div>
+<img class="shot" src="img/evolve.jpg" alt="Evolve mode: the island with a chart of scores going up" style="width:960px; height:540px;">
+</div>
+<aside>Same dice for both boards means luck cancels out. The final test uses new dice, so the result is honest.</aside>
+</section>
+<section id="result" class="accent">
+<p class="eyebrow">Result</p>
+<div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+<p class="big">48 → 71</p>
+<p class="lead" style="color:#F5ECD9; margin-top:40px;">Evolve turned the worst board into a good one.</p>
+<p class="small" style="color:#F5ECD9; margin-top:24px;">Score on unseen years, ± 5. Classic rules.</p>
+</div>
+<aside>The worst of 60 random boards, Robber country, after 50 epochs. Thefts fell from 114 to 36 a year.</aside>
+</section>
+<section id="envs">
+<p class="eyebrow">Environments</p>
+<h2>Six islands we made</h2>
+<div class="body">
+<table class="t" style="font-size:38px;">
+<tr><th style="width:26%">Island</th><th>Why it is interesting</th></tr>
+<tr><td>Robber country</td><td>The worst of 60: 107 goods stolen a year</td></tr>
+<tr><td>Evolved board</td><td>Robber country after Evolve: thefts 114 → 36</td></tr>
+<tr><td>Land of plenty</td><td>The best of 60: fewest revolts</td></tr>
+<tr><td>Divided island</td><td>Groups split into 3 or 4</td></tr>
+<tr><td>Great desert</td><td>Many 7s force moves into desert</td></tr>
+<tr><td>Mountain maze</td><td>Mountains and rivers block paths</td></tr>
+</table>
+</div>
+<aside>All six are under Saved boards in the game. Pick one and press Autoplay to watch.</aside>
+</section>
+<section id="newrules">
+<p class="eyebrow">New rules</p>
+<h2>Eight new rules</h2>
+<div class="body">
+<div class="cards" style="margin-top:0px;"><div class="card rise" style="--i:0; padding:32px;"><h3 style="font-size:36px;">Roads</h3><p class="txt">Paths you walk often become roads.</p></div><div class="card rise" style="--i:1; padding:32px;"><h3 style="font-size:36px;">Robbers learn</h3><p class="txt">They come back where they stole.</p></div><div class="card rise" style="--i:2; padding:32px;"><h3 style="font-size:36px;">Floods</h3><p class="txt">Real 2025 rain floods low land.</p></div><div class="card rise" style="--i:3; padding:32px;"><h3 style="font-size:36px;">Seasons</h3><p class="txt">Winter fields give half.</p></div></div><div class="cards" style="margin-top:32px;"><div class="card rise" style="--i:4; padding:32px;"><h3 style="font-size:36px;">Trading</h3><p class="txt">Neighbours swap what they need.</p></div><div class="card rise" style="--i:5; padding:32px;"><h3 style="font-size:36px;">Landmarks</h3><p class="txt">Real places give a gift.</p></div><div class="card rise" style="--i:6; padding:32px;"><h3 style="font-size:36px;">Fading fog</h3><p class="txt">Unseen land is forgotten.</p></div><div class="card rise" style="--i:7; padding:32px;"><h3 style="font-size:36px;">Evolve cost</h3><p class="txt">Each change costs points.</p></div></div>
+</div>
+<aside>Each rule can be switched off in the game, to compare with the classic version.</aside>
+</section>
+<section id="effects" class="alt">
+<p class="eyebrow">New rules</p>
+<h2>What the new rules change</h2>
+<div class="body">
+<div class="cards">
+<div class="card rise" style="--i:0"><p class="num">69</p><h3>Classic</h3><p class="txt">Average score</p></div>
+<div class="card rise" style="--i:1"><p class="num">62</p><h3>All new rules</h3><p class="txt">Average score</p></div>
+<div class="card rise" style="--i:2"><p class="num">+5</p><h3>Trading</h3><p class="txt">Development, when groups live near</p></div>
+</div>
+<p class="lead" style="margin-top:56px;">Seasons is the hardest rule. 48 years each, same boards and dice.</p>
+</div>
+<aside>Roads, floods, landmarks and fading fog each change the score less than the dice do.</aside>
+</section>
+<section id="reqs">
+<p class="eyebrow">The brief</p>
+<h2>What the brief asks, and where it is</h2>
+<div class="body">
+<table class="t" style="font-size:30px;">
+<tr><th style="width:34%">Requirement</th><th style="width:44%">In the game</th><th>Slide</th></tr>
+<tr><td>Agents with knowledge and memory</td><td>Fog, pins, fading memory, robber haunts</td><td>Agents</td></tr>
+<tr><td>A planning AI</td><td>Robot looks 24 rolls ahead; hints and autoplay</td><td>The robot</td></tr>
+<tr><td>Location and distance</td><td>Place line, km and travel days</td><td>Location</td></tr>
+<tr><td>Obstacles and affordances</td><td>Rivers, bridges, rivals, land types</td><td>Obstacles</td></tr>
+<tr><td>Real 3D data and time</td><td>Elevation, coast, real weather, seasons</td><td>Real data</td></tr>
+<tr><td>Environment design</td><td>Choose and Evolve (fair, held-out test)</td><td>Choose, Evolve</td></tr>
+<tr><td>Semantic model</td><td>SEMANTIC_MODEL.md on GitHub</td><td>Links</td></tr>
+</table>
+</div>
+<aside>The next four slides mark each requirement on a real screenshot.</aside>
+</section>
+
+<section id="dlocation" class="alt">
+<p class="eyebrow">Brief diagram</p>
+<h2 style="margin-bottom:24px;">Location and distance</h2>
+<div class="split" style="gap:48px;">
+<img class="shot" src="img/d_location.jpg" alt="The game screen with the place line and a tooltip marked 1 and 2" style="width:1180px; height:664px;">
+<div class="steps" style="gap:16px;">
+<div class="step rise" style="--i:0"><div class="n" style="width:48px;height:48px;font-size:24px;">1</div><div class="s" style="font-size:27px;">Where you are: tile, latitude and longitude, height, tiles to home</div></div>
+<div class="step rise" style="--i:1"><div class="n" style="width:48px;height:48px;font-size:24px;">2</div><div class="s" style="font-size:27px;">Hover any tile: its height, straight distance in km, and travel days (or "no way there")</div></div>
+</div>
+</div>
+<aside>Distance has two meanings: kilometres in a straight line, and days the dice will need.</aside>
+</section>
+
+<section id="dagents" class="alt">
+<p class="eyebrow">Brief diagram</p>
+<h2 style="margin-bottom:24px;">Agents, knowledge and memory</h2>
+<div class="split" style="gap:48px;">
+<img class="shot" src="img/d_agents.jpg" alt="Board with six numbered marks on agents and memory pins" style="width:1180px; height:664px;">
+<div class="steps" style="gap:16px;">
+<div class="step rise" style="--i:0"><div class="n" style="width:48px;height:48px;font-size:24px;">1</div><div class="s" style="font-size:27px;">Our people</div></div>
+<div class="step rise" style="--i:1"><div class="n" style="width:48px;height:48px;font-size:24px;">2</div><div class="s" style="font-size:27px;">Nearest rebel group</div></div>
+<div class="step rise" style="--i:2"><div class="n" style="width:48px;height:48px;font-size:24px;">3</div><div class="s" style="font-size:27px;">A robber we can see</div></div>
+<div class="step rise" style="--i:3"><div class="n" style="width:48px;height:48px;font-size:24px;">4</div><div class="s" style="font-size:27px;">Land we have never seen</div></div>
+<div class="step rise" style="--i:4"><div class="n" style="width:48px;height:48px;font-size:24px;">5</div><div class="s" style="font-size:27px;">Pin: a good site we remember</div></div>
+<div class="step rise" style="--i:5"><div class="n" style="width:48px;height:48px;font-size:24px;">6</div><div class="s" style="font-size:27px;">Robber's memory: where it stole before</div></div>
+</div>
+</div>
+<aside>Each group knows only what it has seen. Robbers learn where they found food and go back.</aside>
+</section>
+
+<section id="dobstacles" class="alt">
+<p class="eyebrow">Brief diagram</p>
+<h2 style="margin-bottom:24px;">Obstacles and affordances</h2>
+<div class="split" style="gap:48px;">
+<img class="shot" src="img/d_obstacles.jpg" alt="Board with seven numbered marks on rivers, bridges and land types" style="width:1180px; height:664px;">
+<div class="steps" style="gap:16px;">
+<div class="step rise" style="--i:0"><div class="n" style="width:48px;height:48px;font-size:24px;">1</div><div class="s" style="font-size:27px;">River with no bridge: blocks the way</div></div>
+<div class="step rise" style="--i:1"><div class="n" style="width:48px;height:48px;font-size:24px;">2</div><div class="s" style="font-size:27px;">Bridge: lets you cross</div></div>
+<div class="step rise" style="--i:2"><div class="n" style="width:48px;height:48px;font-size:24px;">3</div><div class="s" style="font-size:27px;">Rival land: you can't step in</div></div>
+<div class="step rise" style="--i:3"><div class="n" style="width:48px;height:48px;font-size:24px;">4</div><div class="s" style="font-size:27px;">Desert: nothing grows</div></div>
+<div class="step rise" style="--i:4"><div class="n" style="width:48px;height:48px;font-size:24px;">5</div><div class="s" style="font-size:27px;">Mountain: hard to reach, gives stone</div></div>
+<div class="step rise" style="--i:5"><div class="n" style="width:48px;height:48px;font-size:24px;">6</div><div class="s" style="font-size:27px;">Rich tile: extra yield</div></div>
+<div class="step rise" style="--i:6"><div class="n" style="width:48px;height:48px;font-size:24px;">7</div><div class="s" style="font-size:27px;">Field by a river: more grain</div></div>
+</div>
+</div>
+<aside>Hindrances slow you down. Affordances make a tile worth the trip.</aside>
+</section>
+
+<section id="ddata" class="alt">
+<p class="eyebrow">Brief diagram</p>
+<h2 style="margin-bottom:24px;">Real 3D data and time</h2>
+<div class="split" style="gap:48px;">
+<img class="shot" src="img/d_data.jpg" alt="Low view of the island in 3D on a rainy day, two numbered marks" style="width:1180px; height:664px;">
+<div class="steps" style="gap:16px;">
+<div class="step rise" style="--i:0"><div class="n" style="width:48px;height:48px;font-size:24px;">1</div><div class="s" style="font-size:27px;">Tile height comes from real elevation</div></div>
+<div class="step rise" style="--i:1"><div class="n" style="width:48px;height:48px;font-size:24px;">2</div><div class="s" style="font-size:27px;">Low coast: floods in heavy rain</div></div>
+<div class="step rise" style="--i:2"><div class="n" style="width:48px;height:48px;font-size:24px;background:var(--soft);">+</div><div class="s" style="font-size:27px;">Each day uses real 2025 weather: rain, heat, cold</div></div>
+<div class="step rise" style="--i:3"><div class="n" style="width:48px;height:48px;font-size:24px;background:var(--soft);">+</div><div class="s" style="font-size:27px;">Seasons: winter halves the harvest</div></div>
+</div>
+</div>
+<aside>The board is Manhattan's real shape and height. One turn is one day.</aside>
+</section>
+
+<section id="links">
+<p class="eyebrow">Submission</p>
+<h2>Links</h2>
+<div class="body">
+<div class="steps">
+<div class="step rise" style="--i:0"><div class="n">1</div><div class="s"><b>Play the game</b><br><a href="https://ishika100603.github.io/Spatial_ai/" target="_blank" style="color:var(--red);">ishika100603.github.io/Spatial_ai</a></div></div>
+<div class="step rise" style="--i:1"><div class="n">2</div><div class="s"><b>Code and semantic model</b><br><a href="https://github.com/ishika100603/Spatial_ai" target="_blank" style="color:var(--red);">github.com/ishika100603/Spatial_ai</a></div></div>
+<div class="step rise" style="--i:2"><div class="n">3</div><div class="s"><b>Videos: manual and demo</b><br>In the repo, in the media folder</div></div>
+</div>
+</div>
+<aside>The game runs in any browser. No install. SEMANTIC_MODEL.md lists every object, property and relation in the game.</aside>
+</section>
+
+<section id="catan">
+<p class="eyebrow">Compared</p>
+<h2>How it differs from Catan</h2>
+<div class="body">
+<table class="t">
+<tr><th style="width:22%"></th><th style="width:36%">Catan</th><th>Mannahatta</th></tr>
+<tr><td>Board</td><td>Random tiles</td><td>Real Manhattan</td></tr>
+<tr><td>Dice</td><td>Pay everyone</td><td>Decide where you step</td></tr>
+<tr><td>Goal</td><td>10 points</td><td>A happy year</td></tr>
+<tr><td>Rivals</td><td>Other players</td><td>Rebels and robbers that remember</td></tr>
+<tr><td>Map</td><td>All visible</td><td>Explore it; memory fades</td></tr>
+</table>
+</div>
+<aside>Inspired by Catan and Carcassonne, but not affiliated with them.</aside>
+</section>
+<section id="end" class="dark">
+<img src="img/close.jpg" alt="Close-up of the board" style="position:absolute; left:960px; top:0; width:960px; height:1080px; object-fit:cover;">
+<div style="width:740px; flex:1; display:flex; flex-direction:column; justify-content:center;">
+<p class="eyebrow">Play it</p>
+<h1 style="font-size:96px;">Thank you</h1>
+<p class="lead" style="margin-top:40px;"><a href="https://ishika100603.github.io/Spatial_ai/" target="_blank" style="color:inherit;">ishika100603.github.io/<br>Spatial_ai</a></p>
+<p class="small" style="margin-top:32px;">Press Autoplay to watch the robot play.</p>
+</div>
+<aside>The link opens the game in a browser. No install.</aside>
+</section>
+</div>
+<div id="bar"><button id="p">&#8592;</button><span id="n"></span><button id="x">&#8594;</button><a href="mannahatta-deck.pdf">PDF</a></div>
+<script>
+const S=[...document.querySelectorAll('#deck section')];let i=Math.max(0,Math.min(S.length-1,(parseInt(location.hash.slice(1))||1)-1));
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);S.forEach(s=>{s.style.transform=`translate(${(innerWidth-1920*k)/2}px,${(innerHeight-1080*k)/2}px) scale(${k})`})}
+function show(){S.forEach((s,j)=>s.classList.toggle('on',j===i));document.getElementById('n').textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#'+(i+1))}
+function go(d){i=Math.max(0,Math.min(S.length-1,i+d));show()}
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key))go(1);if(['ArrowLeft','PageUp'].includes(e.key))go(-1)});
+document.getElementById('p').onclick=()=>go(-1);document.getElementById('x').onclick=()=>go(1);
+document.getElementById('deck').onclick=e=>{if(!e.target.closest('a'))go(e.clientX<innerWidth/3?-1:1)};
+addEventListener('resize',fit);fit();show();
+</script></body></html>
