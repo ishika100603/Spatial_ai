@@ -1,0 +1,55 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Rule checks</title><pre id="o"></pre>
+<script type="module">
+import world from '../data/world.js';
+import { makeBoard, randomGenome } from '../src/board.js';
+import { Game, LAND_OF, YEAR, expectedDays } from '../src/game.js';
+const out = s => { o.textContent += s + '\n'; console.log('T ' + s); };
+const bad = {};
+const fail = k => { bad[k] = (bad[k] || 0) + 1; };
+function run(n, opt = {}, check = false) {
+  const G = new Game(makeBoard(world, randomGenome(n)), world, { dice: n + 50, ...opt });
+  const g0 = G.autoStart(); G.first = -1; G.firstCity = -1; G.rolls = 0; G.moves = 0;
+  if (check) { // audit every move of every group
+    const move = G.move.bind(G);
+    G.move = (g, c) => {
+      const o = g.options, from = g.cell;
+      const desert = from.nbrs.filter(x => x && x.terrain === 'desert' && !G.blocked(g, x));
+      const r = move(g, c); G.rolls++; if (c) G.moves++;
+      if (c && !from.nbrs.includes(c)) fail('not a neighbour');
+      if (c && c.terrain !== LAND_OF[o.sum] && !(o.road && from.road.has(from.nbrs.indexOf(c)))) fail('wrong land'); // or along a road
+      if (o.road && from.nbrs.some(x => x && x.terrain === LAND_OF[o.sum] && !G.blocked(g, x))) fail('road while land was free');
+      if (c && c.flood > G.day) fail('walked into a flood');
+      if (o.sum === 7 && desert.length && !c) fail('refused desert');
+      return r;
+    };
+  }
+  while (!G.over) {
+    G.autoDay();
+    if (G.first < 0 && G.groups[0].towns.length) G.first = G.day;
+    if (G.firstCity < 0 && G.groups[0].towns.some(t => t.city)) G.firstCity = G.day;
+    if (check) {
+      if (G.groups.length > 4) fail('too many groups');
+      const at = new Set();
+      for (const a of [...G.groups.filter(g => g.alive), ...G.robbers]) { if (at.has(a.cell)) fail('shared tile'); at.add(a.cell); if (a.cell.kind !== 'land' || (a.cell.river.size && !a.cell.bridge)) fail('on obstacle'); }
+      for (const g of G.groups) for (const k in g.res) if (g.res[k] < -1e-9) fail('negative ' + k);
+    }
+  }
+  return G;
+}
+const t0 = performance.now(), list = [];
+for (let n = 1; n <= 30; n++) list.push(run(n, {}, true));
+out(`time per game ${((performance.now() - t0) / 30).toFixed(0)} ms`);
+const mean = f => (list.reduce((s, G) => s + f(G), 0) / list.length).toFixed(1);
+out(`rule failures ${JSON.stringify(bad)}`);
+out(`move rate ${mean(G => 100 * G.moves / G.rolls)}%  first settlement day: ${list.map(G => G.first).join(',')}`);
+out(`first city day: ${list.map(G => G.firstCity).join(',')}`);
+out(`groups: ${list.map(G => G.groups.length).join(',')}  alive at end: ${list.map(G => G.groups.filter(g => g.alive).length).join(',')}`);
+out(`rebellions ${list.map(G => G.rebellions).join(',')}  our survival ${list.filter(G => G.groups[0].alive).length}/30`);
+out(`our people ${list.map(G => G.groups[0].people).join(',')}  dev ${list.map(G => Math.round(G.groups[0].dev)).join(',')}`);
+out(`thefts ${mean(G => G.thefts)}  hungry ${mean(G => G.hungry)}`);
+for (const k of ['total', 'dev', 'growth', 'peace', 'safety']) out(`score ${k} ${mean(G => G.scores()[k])}`);
+const no = []; for (let n = 1; n <= 30; n++) no.push(run(n, { memory: false }));
+for (const k of ['total', 'dev', 'growth', 'peace', 'safety']) out(`memory on/off ${k}: ${mean(G => G.scores()[k])} / ${(no.reduce((s, G) => s + G.scores()[k], 0) / 30).toFixed(1)}`);
+out(`same dice same result ${run(4).scores().total === run(4).scores().total}`);
+out('DONE');
+</script>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mannahatta</title>
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+</head>
+<body data-mode="play" data-phase="pick">
+<div id="side">
+<div id="tabs" class="card" role="group" aria-label="Mode">
+  <button data-mode="play">Play</button><button data-mode="choose">Choose</button><button data-mode="evolve">Evolve</button>
+</div>
+<div id="tools" class="card">
+  <div id="who-plays" class="seg play" role="group" aria-label="Who plays"><button id="manual" aria-pressed="true">Play myself</button><button id="auto" aria-pressed="false">Autoplay</button></div>
+  <select id="players" class="play" aria-label="Players"><option value="1">1 player</option><option value="2">2 players</option></select>
+  <label class="speed" title="Speed of autoplay and of Choose">Speed <select id="speed"><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+  <button id="planBtn" class="quiet play extra" title="Colour every tile by how much the robot wants it">Show plan</button>
+  <button id="run" class="lab">▶ Run</button><button id="skip" class="quiet lab">Skip to end</button>
+  <button id="whole" class="quiet play">Whole island</button>
+  <button id="memory" class="quiet play extra">Show memory</button>
+  <button id="reveal" class="quiet play extra">Reveal map</button>
+  <button id="height" class="quiet extra">Height 4×</button>
+  <button id="angle" class="quiet extra" title="Switch the camera between a 3/4 view, a plan from above and a low view">Camera: 3/4 view</button>
+  <button id="music" class="quiet">Music off</button>
+  <button id="again" class="quiet play extra">Start over</button>
+  <button id="new">New board</button>
+  <select id="boards" class="extra" aria-label="Saved boards"><option value="">Saved boards</option></select>
+  <button id="help" class="quiet play">Rules</button>
+  <button id="more" class="quiet">More</button>
+  <details id="newRules"><summary>New rules <span id="rulesOn"></span></summary><div id="ruleList"></div><p>Switch rules off to compare with the classic game. Changing them starts over.</p></details>
+</div>
+
+<div id="info" class="card play">
+  <p id="msg" aria-live="polite"></p>
+  <p id="why" aria-live="polite" hidden></p>
+  <details id="rollsBox"><summary>Which roll goes where</summary><ul id="rolls" aria-label="Which roll lets us enter which land"></ul></details>
+  <p id="place"></p>
+</div>
+
+<div id="us" class="card play on-game">
+  <div class="head"><h1 id="date"></h1><p id="weather"></p></div>
+  <p id="who"></p>
+  <div class="two"><div><b id="people"></b>people</div><div id="foodCard"><b id="foodDays"></b>days of food</div></div>
+  <div id="moodBox"><div><b id="moodWord"></b><div class="meter" id="moodMeter" title="Development (fill) against what people expect (black line)"><i></i><u></u></div><p id="mood"></p></div></div>
+  <div id="race"><div class="ends"><span>Losing</span><b id="raceWord"></b><span>Winning</span></div><div class="meter tug" id="raceMeter"><i></i><u></u></div><p id="raceText"></p></div>
+  <ul id="alarms"></ul>
+  <details><summary>Why this score?</summary><div id="dev"></div><div id="parts"></div></details>
+  <details><summary>Rivals and robbers</summary><ul id="rivals"></ul></details>
+</div>
+
+<div id="make" class="card play on-game">
+  <h2 id="haveTitle">Inventory</h2><ul id="res"></ul>
+  <h2>Build</h2>
+  <button class="b" id="b-settlement">Settlement<small></small><em></em></button>
+  <button class="b" id="b-city">City<small></small><em></em></button>
+  <button class="b" id="b-bridge">Bridge<small></small><em></em></button>
+</div>
+
+<div id="evolvePanel" class="card">
+  <label>Epochs <select id="epochs"><option>10</option><option selected>25</option><option>50</option></select></label>
+  <label>Change cost <select id="cost" title="Evolve with a cost: each change to the land costs points, so Evolve looks for the cheapest land that makes people happy"><option value="0">Free</option><option value="1" selected>1 point</option><option value="2">2 points</option></select></label>
+  <label>Goal <select id="focus"><option value="all">Everything</option><option value="dev">Development</option><option value="growth">Land</option><option value="peace">Peace</option><option value="safety">Safety</option></select></label>
+  <div class="evrow"><button id="evolve">Evolve</button>
+  <details id="evolveInfo"><summary title="What is Evolve?" aria-label="What is Evolve?">i</summary>
+  <div class="infobox">
+    <b>What is Evolve?</b>
+    <p>Here the robot stays the same and <b>the island changes</b>. Evolve searches for the land that makes people happiest.</p>
+    <ol>
+      <li>Start with the current board.</li>
+      <li>Change <b>one thing</b>: more or fewer mountains, rivers, robbers, desert, forest, hills or food land, or move the rivers or robbers.</li>
+      <li>The robot lives <b>8 years</b> on the old board and 8 on the new one, with <b>the same dice on both</b>, so luck cancels out.</li>
+      <li>If people do better on the new board, keep it. If not, drop it. Each try is one <b>epoch</b>, with new dice each time.</li>
+      <li>At the end, the first and final boards each play <b>16 years they have never seen</b>. The ± shows how much of the result could be luck.</li>
+    </ol>
+    <p><b>Goal</b> sets what "better" means: everything, development, land, peace or safety.</p>
+    <p><b>Change cost</b>: every step away from the first board costs points (for example, 2 more robbers = 2 steps). So Evolve looks for the <i>cheapest</i> land that makes people happy, not just the best.</p>
+    <p><b>Chart:</b> the score of each try, and the best board so far.</p>
+    <p><b>Choose vs Evolve:</b> in Choose, <i>you</i> pick the better of two boards. In Evolve, the computer picks, many times, by the same rule.</p>
+  </div></details></div>
+  <p id="epochText">Each epoch changes one thing about the land, plays both versions on the same new dice, and keeps the change if people do better.</p>
+  <div id="chart"></div>
+</div>
+
+
+</div>
+
+<div id="turn" class="card play">
+  <button id="dice" title="Roll the dice (Space)" aria-label="Roll the dice"><span id="d1"></span><span id="d2"></span></button>
+  <button id="roll">Roll</button>
+  <div class="acts"><button id="stay" class="quiet" hidden>Stay</button><button id="hint" class="quiet">Hint</button><button id="undo" class="quiet">Undo</button></div>
+</div>
+
+<div id="legend" class="card play" hidden><span><s style="background:#2f7d3b"></s>good site</span> <span><s style="background:#e8b923"></s>rich land</span> <span><s style="background:#c0261c"></s>robbers seen</span> <span><s style="background:#6d2c83"></s>a robber remembers people here</span> <span><s style="background:#2b1a33"></s>a robber stole here</span> <span><s style="background:#21a3b5"></s>landmark</span> <span>(line: where a robber is heading)</span></div>
+<div id="planKey" class="card play" hidden><b>Robot's plan</b> <s style="background:#c0261c"></s>not worth it <s style="background:#f2d14b"></s>so-so <s style="background:#2f9e44"></s>best · its pick for this roll is labelled</div>
+
+<div id="rules" class="card" hidden>
+  <button id="closeRules" class="quiet">Close</button>
+  <h2>How to play</h2>
+  <p class="lead">Your people land on an empty Manhattan. You have <b>one year</b> (365 turns) to build a happy home, <b>without your people getting fed up and leaving</b>.</p>
+  <ol class="steps">
+    <li><b>Land.</b> Click a glowing tile on the coast. Pick one with green and yellow land nearby.</li>
+    <li><b>Roll.</b> The number says which kind of land you may <b>step onto</b> next door:
+      <table class="rollTable">
+        <tr><td>8, 9</td><td>Fields</td><td>grain (food)</td></tr>
+        <tr><td>5, 6</td><td>Pasture</td><td>wool + meat (food)</td></tr>
+        <tr><td>3, 4</td><td>Forest</td><td>lumber</td></tr>
+        <tr><td>10, 11</td><td>Hills</td><td>brick</td></tr>
+        <tr><td>2, 12</td><td>Mountains</td><td>ore (rare!)</td></tr>
+        <tr><td>7</td><td>Desert</td><td>nothing, and you <b>must</b> go there</td></tr>
+      </table>
+      Click a glowing tile to move, or <b>Stay here</b>. You collect from the tile you stand on.</li>
+    <li><b>Eat.</b> Every day people eat meat or grain. No food → people leave.</li>
+    <li><b>Build</b> when the button lights up:
+      <table class="rollTable">
+        <tr><td>Settlement</td><td>2 lumber, 2 brick, 1 wool, 2 food</td><td>claims land around it and collects from it every day</td></tr>
+        <tr><td>City</td><td>2 ore, 2 brick, 3 food</td><td>upgrades a settlement: more land, more harvest, safe from robbers</td></tr>
+        <tr><td>Bridge</td><td>2 lumber</td><td>lets you cross a river</td></tr>
+      </table></li>
+    <li><b>Keep people happy.</b> The bar on the left shows it. People want more as the year goes on. Below the line for <b>10 days in a row</b> → a third of them <b>rebel</b> and become rivals.</li>
+  </ol>
+  <p><b>Watch out:</b> robbers steal (not from cities) · pale tiles are unexplored · snow stops fields · some tiles are secretly <b>rich</b> and give double.</p>
+  <p><b>Win:</b> highest development after 365 days. <b>Lose:</b> everyone leaves or starves.</p>
+  <p><b>Undo</b> (3 per game) takes back your last move with the same roll, but people grumble: development −4 for a while.</p>
+  <p><b>Tips:</b> food first · build your first settlement early · press <b>Hint</b> (3 per game) to see what the robot would do with your roll. Under <b>More</b>, <b>Show plan</b> colours every tile by how much the robot wants it.</p>
+  <h2 class="gap">New rules</h2>
+  <p class="note">All on at the start. Switch any of them off under <b>New rules</b> on the left to play the classic game.</p>
+  <table class="rollTable">
+    <tr><td>Roads</td><td>Walk the same step 3 times and it becomes a road. If your roll has no land next door, you may follow a road instead.</td></tr>
+    <tr><td>Robbers learn</td><td>A robber remembers where it stole and comes back there, more often each time. Cities are still safe.</td></tr>
+    <tr><td>Floods</td><td>On the real days of 2025 with over 20 mm of rain, low land by the shore and rivers floods for 3 days: no harvest, and nobody can walk in.</td></tr>
+    <tr><td>Seasons</td><td>From December to March, fields give half. Barns hold more food from September, so store up.</td></tr>
+    <tr><td>Trading</td><td>Groups living near each other swap what they have spare for what they need, 2 for 2. The more they trade, the more often they trade. Rebels refuse for a month.</td></tr>
+    <tr><td>Landmarks</td><td>Seven real places (Collect Pond, Minetta Brook, Turtle Bay, Murray Hill, Harlem Heights, Inwood Hill, The Battery) give a gift to the first group that settles next to them. Point at the teal pins. The robot ignores them: that's your edge.</td></tr>
+    <tr><td>Fading fog</td><td>Land you haven't seen for 60 days fades back to unknown. Your own land never fades.</td></tr>
+  </table>
+  <p>In <b>Evolve</b>, each change to the land can cost points (<b>Change cost</b>), so it looks for the cheapest land that makes people happy.</p>
+  <h2 class="gap">How we measure</h2>
+  <ul>
+    <li><b>Where you are</b>, three ways: the <b>tile</b> on the board (q, r); the real <b>Earth</b> spot (latitude, longitude, height in metres); and <b>home</b>: tiles from our nearest settlement (before we build, from where we landed).</li>
+    <li><b>Straight distance</b>: kilometres, 1 tile ≈ 0.52 km. It decides what we can see and how far apart settlements must be.</li>
+    <li><b>Travel time</b>: how many days the dice will probably take to get us there. A field next door is about 4 days away; a mountain next door can be 18, because 2 and 12 are rare. Point at any tile to see both.</li>
+    <li><b>Development</b> (0 to 100) is how well we live: food, buildings and land for our number of people. <b>Robbers</b> score by goods stolen.</li>
+  </ul>
+</div>
+
+
+</div>
+<div class="side card lab" id="sideA"><h2></h2><div class="total"></div><div class="ms"></div><button id="keepA">Keep A</button></div>
+<div class="side card lab" id="sideB" hidden><h2></h2><div class="total"></div><div class="ms"></div><button id="keepB">Keep B</button></div>
+<div id="round" class="card"></div>
+<div id="big" class="card" hidden></div>
+<div id="tip" class="card" hidden></div>
+<div id="fx" aria-hidden="true"></div>
+<div id="flash" aria-hidden="true"></div>
+<script type="module" src="./src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Find boards</title>
+<script type="module">
+import world from '../data/world.js';
+import { makeBoard, randomGenome, mutate, rng } from '../src/board.js';
+import { Game } from '../src/game.js';
+const play = (g, dice) => { const G = new Game(makeBoard(world, g), world, { dice }); G.autoStart(); while (!G.over) G.autoDay(); return G; };
+const ev = (g, ds = [1, 2, 3, 4, 5, 6, 7, 8], f = 'all') => { const k = {}; for (const d of ds) { const G = play(g, d), q = { ...G.scores(f), splits: G.groups.length - 1, thefts: G.thefts, revolts: G.rebellions, cities: G.groups.reduce((n, x) => n + x.towns.filter(t => t.city).length, 0), people: G.groups.reduce((n, x) => n + x.people, 0) }; for (const n in q) k[n] = (k[n] || 0) + q[n] / ds.length; } return k; };
+const list = []; for (let i = 1; i <= 60; i++) { const g = randomGenome(i); list.push({ g, k: ev(g) }); }
+const by = fn => list.reduce((a, b) => fn(b.k) > fn(a.k) ? b : a), r = {};
+const put = (id, x) => { r[id] = { genome: x.g, k: Object.fromEntries(Object.entries(x.k).map(([a, b]) => [a, +b.toFixed(1)])) }; };
+put('best', by(k => k.total)); put('divided', by(k => k.splits * 10 + k.revolts)); put('robbed', by(k => k.thefts)); put('cities', by(k => k.cities));
+put('worst', by(k => -k.total));
+const start = r.worst.genome; const rand = rng(4);
+let g = start, top = ev(g).total; const hist = [top.toFixed(1)];
+for (let e = 1; e <= 50; e++) { const m = mutate(g, rand), t = ev(m.genome).total; if (t > top) { g = m.genome; top = t; hist.push(e + ':' + m.change + ':' + t.toFixed(1)); } }
+put('evolved', { g, k: ev(g) }); console.log('HIST ' + hist.join(' | '));
+const dry = structuredClone(r.best.genome); dry.desert = 0.3; put('dry', { g: dry, k: ev(dry) });
+const maze = structuredClone(r.best.genome); maze.mountains = 0.22; maze.rivers = 9; put('maze', { g: maze, k: ev(maze) });
+for (const id in r) console.log('FOUND ' + id + ' ' + JSON.stringify(r[id]));
+const ds = Array.from({ length: 30 }, (_, i) => 101 + i);
+for (const id of ['worst', 'evolved']) console.log('HELDOUT ' + id + ' ' + ev(r[id].genome, ds).total.toFixed(1));
+</script>
