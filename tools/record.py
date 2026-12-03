@@ -9,7 +9,8 @@ TMP, what = pathlib.Path(sys.argv[1]), sys.argv[2]
 OUT = pathlib.Path(__file__).parent.parent / "media"
 OUT.mkdir(exist_ok=True)
 PORT, FPS = 9400 + os.getpid() % 300, 12
-chrome = subprocess.Popen([r"C:\Program Files\Google\Chrome\Application\chrome.exe", "--headless=new", f"--remote-debugging-port={PORT}",
+CHROME = os.environ.get("CHROME", r"C:\Program Files\Google\Chrome\Application\chrome.exe")
+chrome = subprocess.Popen([CHROME, "--headless=new", "--no-sandbox", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", f"--remote-debugging-port={PORT}",
     "--remote-allow-origins=*", f"--user-data-dir={TMP / ('rec' + str(PORT))}", "--window-size=1280,720", "--hide-scrollbars", "--no-first-run", "about:blank"])
 for _ in range(60):
     try:
@@ -88,9 +89,18 @@ if what == "manual":
         days(0); js("(()=>{const g=app.game(),a=app.me();g.roll(a);g.move(a,g.advise(a));a.done=true;g.endDay()})()"); js("app.jump(0)")
     roll(4, "Enough resources? Build a settlement.", "#b-settlement")
     js("document.getElementById('b-settlement').click()"); roll(3, "Your land gets a red border.")
+    for k in range(30):
+        js("app.rollDice()"); roll(0.4)
+        if js("app.state.phase==='move'&&app.me().options.cells.length>1"): break
+        js("if(app.state.phase==='move')app.go(app.game().advise(app.me()))"); roll(0.4)
+    roll(2, "Stuck? Hint: the robot shows its best move and why.", "#hint"); click("#hint"); roll(4)
+    js("if(app.state.phase==='move')app.go(app.game().advise(app.me()))"); roll(1.5)
+    roll(2.5, "Made a mistake? Undo takes back the day.", "#undo"); click("#undo"); roll(2.5)
     days(40); roll(4, "Keep development above the black line.", "#dev")
     roll(3, "Too low for 10 days, and people rebel.", "#mood")
     click("#memory"); roll(4, "Show memory: good sites, rich land, robbers.", "#legend"); click("#memory")
+    js("document.getElementById('newRules').open=true"); roll(4.5, "New rules: roads, floods, seasons, landmarks and more. Tick to turn off.", "#newRules"); js("document.getElementById('newRules').open=false")
+    click("#auto"); roll(4.5, "Autoplay: watch the robot play and explain itself.", "#auto"); click("#manual"); roll(1)
     roll(3, "New board makes a new environment.", "#new"); click("#new"); roll(3)
     js("app.setMode('choose')"); roll(3, "Choose: compare two boards.", "#tabs"); js("app.setAuto(true)"); roll(4); js("app.skip()")
     roll(3, "Keep one. You get two variations of it.", "#keepA"); click("#keepA"); roll(3)
